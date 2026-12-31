@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — إلى سهى</title>
+  <style>
+    :root { --bg:#160b10; --card:#241219; --gold:#e5be8b; --ink:#fff7f2; --muted:#d8c2ba; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #361623, var(--bg) 70%);
+      color: var(--ink); min-height: 100vh; overflow-x: hidden;
+    }
+    canvas#fx { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .wrap { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 28px 18px 64px; }
+    .gate {
+      min-height: 82vh; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; gap: 18px;
+    }
+    .card {
+      background: rgba(36, 18, 25, 0.88); border: 1px solid rgba(229,190,139,0.28);
+      border-radius: 22px; padding: 24px; margin-top: 18px; backdrop-filter: blur(6px);
+    }
+    h1 { font-size: 2rem; color: var(--gold); }
+    p { line-height: 1.9; color: var(--muted); }
+    .btn {
+      background: linear-gradient(135deg, #e5be8b, #b67b4d); color: #1b0c12;
+      border: 0; border-radius: 999px; padding: 14px 28px; font-size: 1.05rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .grid-cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .box { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 14px 8px; text-align: center; }
+    .num { font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+    .lbl { font-size: 0.85rem; color: var(--muted); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+    .photo { background: rgba(0,0,0,0.25); border-radius: 14px; overflow: hidden; border: 1px solid rgba(229,190,139,0.18); }
+    .photo img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .photo span { display: block; padding: 8px; text-align: center; font-size: 0.9rem; color: var(--gold); }
+    .hidden { display: none; }
+    .audio-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="wrap">
+    <section id="gate" class="gate">
+      <div style="color:var(--gold);letter-spacing:2px;">22 · 08 · 2022 → 2027</div>
+      <h1>إلى سهى</h1>
+      <p>حكاية تبدأ من أول يوم عرفتك فيه، وتمتد إلى سنة جديدة أجمل.</p>
+      <button id="openBtn" class="btn">افتحي هديتك</button>
+    </section>
+
+    <main id="app" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div style="color:var(--gold);">عام جديد 2027</div>
+        <h1 style="margin-top:6px;">كل عام وأنتِ أجمل أقداري</h1>
+        <p style="margin-top:10px;">من 22 أغسطس 2022 وحتى اللحظة، وجودك هو أكثر شيء ثابت ومضيء في حياتي.</p>
+      </div>
+
+      <div class="card">
+        <div class="audio-row">
+          <button id="playBtn" class="btn" style="padding:10px 20px;font-size:0.95rem;">تشغيل: من عرفتك</button>
+          <span id="audioStatus" style="color:var(--muted);font-size:0.9rem;">راشد الماجد</span>
+        </div>
+        <audio id="bgm" preload="metadata" src="Rashed%20Al%20Majed%20-%20Min%20Araftek%20_%20Lyrics%20Video%202025%20_%20%D8%B1%D8%A7%D8%B4%D8%AF%20%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF%20-%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%81%D8%AA%D9%83%202.m4a"></audio>
+      </div>
+
+      <div class="card">
+        <h2 style="color:var(--gold);font-size:1.2rem;">العدّاد إلى 2027</h2>
+        <div class="grid-cd">
+          <div class="box"><div id="d" class="num">0</div><div class="lbl">يوم</div></div>
+          <div class="box"><div id="h" class="num">0</div><div class="lbl">ساعة</div></div>
+          <div class="box"><div id="m" class="num">0</div><div class="lbl">دقيقة</div></div>
+          <div class="box"><div id="s" class="num">0</div><div class="lbl">ثانية</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="color:var(--gold);font-size:1.2rem;">صور سنّتنا</h2>
+        <div class="gallery">
+          <div class="photo"><img src="2022.jpg.heic" alt="2022" onerror="this.parentElement.style.display='none'"><span>2022</span></div>
+          <div class="photo"><img src="2023.jpg.jpg" alt="2023" onerror="this.parentElement.style.display='none'"><span>2023</span></div>
+          <div class="photo"><img src="2024.jpg.JPG" alt="2024" onerror="this.parentElement.style.display='none'"><span>2024</span></div>
+          <div class="photo"><img src="2025.jpg.JPG" alt="2025" onerror="this.parentElement.style.display='none'"><span>2025</span></div>
+          <div class="photo"><img src="2026.jpg.HEIC" alt="2026" onerror="this.parentElement.style.display='none'"><span>2026</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const gate = document.getElementById('gate');
+    const app = document.getElementById('app');
+    const bgm = document.getElementById('bgm');
+    const playBtn = document.getElementById('playBtn');
+    const audioStatus = document.getElementById('audioStatus');
+
+    function toggleAudio() {
+      if (bgm.paused) {
+        bgm.play().then(() => { playBtn.textContent = 'إيقاف الأغنية'; audioStatus.textContent = 'يعمل الآن'; })
+          .catch(() => { audioStatus.textContent = 'اضغط تشغيل مرة أخرى'; });
+      } else {
+        bgm.pause(); playBtn.textContent = 'تشغيل: من عرفتك'; audioStatus.textContent = 'متوقف';
+      }
+    }
+    openBtn.addEventListener('click', () => { gate.classList.add('hidden'); app.classList.remove('hidden'); toggleAudio(); });
+    playBtn.addEventListener('click', toggleAudio);
+
+    const target = new Date('2027-01-01T00:00:00').getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('d').textContent = Math.floor(diff / 86400000);
+      document.getElementById('h').textContent = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById('m').textContent = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('s').textContent = Math.floor((diff % 60000) / 1000);
+    }
+    tick(); setInterval(tick, 1000);
+
+    const c = document.getElementById('fx'), ctx = c.getContext('2d');
+    let parts = [];
+    const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+    resize(); addEventListener('resize', resize);
+    function burst(x, y) {
+      const cols = ['#e5be8b', '#ff8fa3', '#ffd166', '#fff7f2'];
+      for (let i = 0; i < 36; i++) {
+        const a = (Math.PI * 2 * i) / 36, sp = 1.5 + Math.random() * 3.5;
+        parts.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, col: cols[i % cols.length] });
+      }
+    }
+    setInterval(() => burst(c.width * (0.2 + Math.random()*0.6), c.height * (0.15 + Math.random()*0.35)), 1800);
+    (function loop() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts = parts.filter(p => p.life > 0.02);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life *= 0.96;
+        ctx.globalAlpha = p.life; ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1; requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
