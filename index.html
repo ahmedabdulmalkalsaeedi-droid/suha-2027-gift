@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى حبيبتي سهى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ivory: #f9f3ee;
+      --bg-blush: #efe3dc;
+      --card-bg: #fffdfb;
+      --burgundy: #5e2330;
+      --burgundy-soft: #7f3b4a;
+      --rose-gold: #c6927c;
+      --ink: #2f1b20;
+      --muted: #765c62;
+      --border: rgba(198, 146, 124, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #fdf8f4 0%, var(--bg-ivory) 55%, var(--bg-blush) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 46px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(94, 35, 48, 0.12);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--burgundy-soft);
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(198, 146, 124, 0.16);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: 38px;
+      line-height: 1.35;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-soft));
+      color: #fffdfb;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 34px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(94, 35, 48, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-open:active { transform: scale(0.97); }
+
+    .gift-page {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 18px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .gift-page.active { display: block; animation: fadeIn 0.7s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 22px;
+      box-shadow: 0 18px 45px rgba(94, 35, 48, 0.08);
+      margin-bottom: 22px;
+    }
+
+    .hero h2 {
+      font-family: 'Amiri', serif;
+      font-size: 34px;
+      color: var(--burgundy);
+      margin: 10px 0 8px;
+    }
+
+    .counter-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 16px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .counter-label {
+      font-size: 14px;
+      color: var(--burgundy-soft);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-cell {
+      background: #fbf5f1;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+
+    .time-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--burgundy);
+      display: block;
+    }
+
+    .time-unit { font-size: 12px; color: var(--muted); }
+
+    .audio-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .audio-btn {
+      background: var(--burgundy);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .letter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 36px rgba(94, 35, 48, 0.06);
+    }
+
+    .letter-card h3 {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .letter-text {
+      white-space: pre-line;
+      font-size: 17px;
+      line-height: 2;
+      color: var(--ink);
+    }
+
+    .timeline-title {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      color: var(--burgundy);
+      text-align: center;
+      margin: 12px 0 18px;
+    }
+
+    .year-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(94, 35, 48, 0.06);
+    }
+
+    .year-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      background: var(--bg-blush);
+    }
+
+    .year-caption {
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      color: var(--burgundy);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <section class="screen" id="cover">
+    <div class="cover-card">
+      <span class="tag">بداية 2027</span>
+      <h1>إلى حبيبتي سهى 🤍</h1>
+      <p class="subtitle">كل عام وانتي الخير ياحياتي</p>
+      <button class="btn-open" id="openBtn">افتحي هديتك</button>
+    </div>
+  </section>
+
+  <main class="gift-page" id="giftPage">
+    <section class="hero">
+      <span class="tag">1 يناير 2027 - بداية سنة جديدة</span>
+      <h2>كل عام واحنا لبعض ياسهى</h2>
+      <p class="subtitle" style="margin-bottom:0;">2027 أجمل بوجودكِ في حياتي</p>
+    </section>
+
+    <section class="counter-box">
+      <div class="counter-label">معاً منذ 22 أغسطس 2022</div>
+      <div class="timer-grid">
+        <div class="time-cell"><span class="time-num" id="days">0</span><span class="time-unit">يوم</span></div>
+        <div class="time-cell"><span class="time-num" id="hours">0</span><span class="time-unit">ساعة</span></div>
+        <div class="time-cell"><span class="time-num" id="minutes">0</span><span class="time-unit">دقيقة</span></div>
+        <div class="time-cell"><span class="time-num" id="seconds">0</span><span class="time-unit">ثانية</span></div>
+      </div>
+    </section>
+
+    <section class="audio-card">
+      <div>
+        <div style="font-weight:700; color:var(--burgundy);">موسيقى الهدية</div>
+        <div style="font-size:13px; color:var(--muted);">راشد الماجد - من عرفتك</div>
+      </div>
+      <button class="audio-btn" id="audioBtn">تشغيل</button>
+      <audio id="bgMusic" src="Rashed%20Al%20Majed%20-%20Min%20Araftek%20_%20Lyrics%20Video%202025%20_%20%D8%B1%D8%A7%D8%B4%D8%AF%20%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF%20-%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%81%D8%AA%D9%83%202.mp3" loop preload="auto"></audio>
+    </section>
+
+    <section class="letter-card">
+      <h3>رسالة لكِ</h3>
+      <div class="letter-text">سهى، يا أغلى من الدنيا.
+سهى يا حبيبتي ونبض قلبي وحياتي وروحي. كل عام وأنتِ الخير لي. كل عام وأنا معش بخير. كل عام واحنا لبعض. كل عام واحنا مع بعض.
+سنة جديدة يا حبيبتي، وان شاء الله تكون سنه خير علينا وسهى تحقيق اهداف واول خطوه رسميه وخطوبه رسميه لنا يارب.
+كل يوم أنا أحبش أكثر، وكل سنة أعشقش أكثر. والله يجعلنا لبعض طول العمر. ونعيش حياتنا كلها مبسوطين ومرتاحين. أحبش قوي يا سهى. كل عام وأنتِ بخير. كل عام وأنتِ بصحة وسلامة وعافية وبعيدة عن كل أذى وكل ألم وكل ما هو سيء. كل عام واحنا بخير مع بعض. كل عام واحنا حبايب. أحبش قوييي ياسهى ومبسوط قوي. مبسوط مبسوط مبسوط. أنا من يوم عرفتش لليوم وأنا عايش أجمل أيام حياتي. وكل يوم أجمل من الثاني. ويا رب يا رب طول العمر هكذا نكون واسعد يارب. سهى أنا عشت معش وأنجزنا حاجات كثيرة بحياتنا. بنينا عمر مع بعض. وعدينا حاجات ومرّينا بمراحل وصعوبات وعديناها مع بعض. ورسمنا لنا أهداف وحققناها وطورنا من أنفسنا وكبرنا مع بعض يا سهى. كبرنا مع بعض ويدنا بيد. احنا لبعض. وأنا لك وأنتِ لي. مبسوط قوي ان احنا مع بعض. مبسوط قوي ان احنا بنكبر مع بعض. وبنعيش مع بعض. مبسوط قوي ان احنا بنشارك بعض كل تفاصيلنا. أنا وياش واحد يا سهى، وعنفضل طول العمر واحد. أحبش أكثر من كل شيء في الدنيا ومبسوط قوي مبسوط قوي. أعشقش يا سهى، أنتِ كل شيء لي في الحياة. كل عام وأنتِ الخير. ❤️
+كل عام وأنتِ بخير. ❤️
+كل عام واحنا في خير. ❤️
+
+سنة جديدة لبعض يا أغلى من في الدنيا. ❤️</div>
+    </section>
+
+    <h3 class="timeline-title">سنواتنا معاً</h3>
+    <section>
+      <div class="year-card"><img src="2022.jpg.heic" alt="ذكريات 2022" /><div class="year-caption">2022</div></div>
+      <div class="year-card"><img src="2023.jpg.jpg" alt="ذكريات 2023" /><div class="year-caption">2023</div></div>
+      <div class="year-card"><img src="2024.jpg.JPG" alt="ذكريات 2024" /><div class="year-caption">2024</div></div>
+      <div class="year-card"><img src="2025.jpg.JPG" alt="ذكريات 2025" /><div class="year-caption">2025</div></div>
+      <div class="year-card"><img src="2026.jpg.HEIC" alt="ذكريات 2026" /><div class="year-caption">2026</div></div>
+    </section>
+  </main>
+
+  <script>
+    const startDate = new Date('2022-08-22T00:00:00');
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - startDate.getTime());
+      document.getElementById('days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('hours').textContent = Math.floor((diff / 3600000) % 24);
+      document.getElementById('minutes').textContent = Math.floor((diff / 60000) % 60);
+      document.getElementById('seconds').textContent = Math.floor((diff / 1000) % 60);
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function launchBurst() {
+      const colors = ['#c6927c', '#7f3b4a', '#e6c2b0', '#f4dcd0'];
+      const cx = canvas.width * (0.25 + Math.random() * 0.5);
+      const cy = canvas.height * (0.2 + Math.random() * 0.35);
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42;
+        const speed = 1.5 + Math.random() * 3.5;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.alpha *= 0.96;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const audio = document.getElementById('bgMusic');
+    const audioBtn = document.getElementById('audioBtn');
+    audioBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        audioBtn.textContent = 'إيقاف';
+      } else {
+        audio.pause();
+        audioBtn.textContent = 'تشغيل';
+      }
+    });
+
+    document.getElementById('openBtn').addEventListener('click', () => {
+      document.getElementById('cover').style.display = 'none';
+      document.getElementById('giftPage').classList.add('active');
+      launchBurst();
+      setTimeout(launchBurst, 450);
+      audio.play().then(() => { audioBtn.textContent = 'إيقاف'; }).catch(() => {});
+    });
+  </script>
+</body>
+</html>
